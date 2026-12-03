@@ -19,7 +19,7 @@ if (chars < 1 || chars > 1000) {
   throw new Error(`entry is ${chars} characters; the gate needs 1-1000`);
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
 console.log(`wrote entry.txt (${chars} characters)`);
